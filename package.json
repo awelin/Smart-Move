@@ -3,6 +3,8 @@
   "displayName": "Smart Move",
   "description": "Move files and folders in VS Code with a single shortcut.",
   "version": "0.0.1",
+  "license": "MIT",
+  "repository": "https://github.com/awelin/Smart-Move.git",
   "engines": {
     "vscode": "^1.105.0"
   },
