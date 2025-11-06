@@ -21,28 +21,14 @@ export function activate(context: vscode.ExtensionContext) {
         const activeEditor = vscode.window.activeTextEditor;
         if (activeEditor) {
           console.log('Active editor found:', activeEditor.document.fileName, 'Scheme:', activeEditor.document.uri.scheme);
-          if (activeEditor.document.uri.scheme === 'file') {
-            sources = [activeEditor.document.uri.fsPath];
-            console.log('Using file path:', activeEditor.document.uri.fsPath);
-          } else if (activeEditor.document.uri.scheme === 'vscode-notebook-cell') {
-            // Handle Jupyter notebook files - extract the actual notebook file path
-            const notebookUri = activeEditor.document.uri.with({ scheme: 'file', query: '', fragment: '' });
-            sources = [notebookUri.fsPath];
-            console.log('Using notebook file path:', notebookUri.fsPath);
-          } else if (activeEditor.document.uri.scheme.startsWith('vscode-')) {
-            // Check for other VS Code virtual documents that might represent real files
-            try {
-              // Try to create a file URI from this one - works for some VS Code schemes
-              const fileUri = activeEditor.document.uri.with({ scheme: 'file', query: '', fragment: '' });
-              // Verify the file actually exists
-              await fs.access(fileUri.fsPath);
-              sources = [fileUri.fsPath];
-              console.log('Using VS Code scheme file path:', fileUri.fsPath);
-            } catch {
-              vscode.window.showWarningMessage(`Cannot move this file type (scheme: ${activeEditor.document.uri.scheme}).`);
-              return;
-            }
-          } else {
+          try {
+            // Try to create a file URI from this one - works for all schemes that represent real files
+            const fileUri = activeEditor.document.uri.with({ scheme: 'file', query: '', fragment: '' });
+            // Verify the file actually exists
+            await fs.access(fileUri.fsPath);
+            sources = [fileUri.fsPath];
+            console.log('Using file path:', fileUri.fsPath);
+          } catch {
             vscode.window.showWarningMessage(`Cannot move this file type (scheme: ${activeEditor.document.uri.scheme}).`);
             return;
           }
