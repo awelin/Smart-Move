@@ -34,7 +34,7 @@
     "keybindings": [
       {
         "command": "Smart-Move.moveToFolder",
-        "key": "ctrl+k ctrl+l",
+        "key": "ctrl+i ctrl+o",
         "when": "explorerViewletVisible"
       }
     ]
